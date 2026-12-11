@@ -8,6 +8,7 @@
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-1.2.0%2B-818cf8.svg?style=flat&amp;logo=databricks&amp;logoColor=white" alt="MCP Protocol" /></a>
   <a href="https://dama.org"><img src="https://img.shields.io/badge/Standard-DAMA--DMBOK%20%2F%20CDMP-10b981.svg?style=flat" alt="DAMA-DMBOK Standard" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-64748b.svg?style=flat" alt="License: MIT" /></a>
+  <a href="https://glama.ai/mcp/servers/ioseba/data-governance-mcp"><img src="https://glama.ai/mcp/servers/ioseba/data-governance-mcp/badges/score.svg" alt="ioseba/data-governance-mcp MCP server" /></a>
 </p>
 
 <p align="center">

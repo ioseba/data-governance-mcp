@@ -13,7 +13,11 @@ COPY pyproject.toml README.md ./
 COPY src/ ./src/
 
 # Install the server package and its dependencies
-RUN pip install .
+RUN pip install . && \
+    useradd -m -u 1000 mcp && \
+    chown -R mcp:mcp /app
+
+USER mcp
 
 # Start the MCP server on stdio transport by default
 ENTRYPOINT ["data-governance-mcp"]
