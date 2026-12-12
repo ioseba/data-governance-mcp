@@ -46,7 +46,7 @@ def main():
     p_twin.add_argument("--rows", type=int, default=None, help="Number of synthetic rows to generate")
 
     # Command: compress
-    p_comp = subparsers.add_parser("compress", help="Compress dataset context to save 90-95% LLM tokens")
+    p_comp = subparsers.add_parser("compress", help="Compress dataset context to save 90-95%% LLM tokens")
     p_comp.add_argument("file_path", help="Path to input dataset")
 
     # Command: dbt
