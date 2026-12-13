@@ -5,7 +5,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from mcp.server.fastmcp import FastMCP
+try:
+    # MCP Python SDK v2+
+    from mcp.server import MCPServer as _MCPServer
+except ImportError:
+    try:
+        from mcp.server.mcpserver import MCPServer as _MCPServer
+    except ImportError:
+        # MCP Python SDK v1.x
+        from mcp.server.fastmcp import FastMCP as _MCPServer
 
 from .core.dashboard import DashboardExporter
 from .core.dbt_exporter import DbtExporter
@@ -17,14 +25,14 @@ from .core.reporter import GovernanceReporter
 from .core.synthetic_twin import SyntheticTwinGenerator
 from .core.token_compressor import TokenCompressor
 
-# Initialize FastMCP Server
+# Initialize MCP Server (compatible with both MCP SDK v1 FastMCP and v2 MCPServer)
 try:
-    mcp = FastMCP(
+    mcp = _MCPServer(
         "Data Governance MCP",
-        instructions="Enterprise-grade DAMA-DMBOK data quality audit, synthetic privacy digital twin, and token optimization server for AI agents.",
+        instructions="Enterprise-grade DAMA-DMBOK data quality audit, synthetic privacy digital twin, ODCS v3.2.0 contract exporter, and token optimization server for AI agents.",
     )
 except TypeError:
-    mcp = FastMCP("Data Governance MCP")
+    mcp = _MCPServer("Data Governance MCP")
 
 
 @mcp.tool()

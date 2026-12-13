@@ -162,11 +162,20 @@ data-governance-mcp audit examples/sample_datasets/industrial_furnace_telemetry.
 ### Installation
 
 ```bash
-# Using uv (Recommended)
-uv tool install data-governance-mcp
+# Using uv (Recommended — installs directly from GitHub)
+uv tool install git+https://github.com/ioseba/data-governance-mcp.git
 
 # Or via standard pip
-pip install data-governance-mcp
+pip install git+https://github.com/ioseba/data-governance-mcp.git
+```
+
+### Try it in 30 Seconds on the Public DAMA-DMBOK Benchmark (v2.0)
+
+```bash
+# Download the Industrial IIoT Furnace Telemetry table from Hugging Face and export an ODCS v3.2.0 contract
+curl -sL https://huggingface.co/datasets/iialonso/dama-dmbok-data-quality-benchmark/resolve/main/data/industrial_iiot_telemetry_benchmark.csv -o furnace.csv
+data-governance-mcp audit furnace.csv
+data-governance-mcp odcs furnace.csv --name furnace_telemetry --out furnace.odcs.yaml
 ```
 
 ### Configure in Claude Desktop
@@ -177,8 +186,8 @@ Add to your `claude_desktop_config.json`:
 {
   "mcpServers": {
     "data-governance": {
-      "command": "python",
-      "args": ["-m", "data_governance_mcp.server"]
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ioseba/data-governance-mcp.git", "data-governance-mcp", "run"]
     }
   }
 }
@@ -189,7 +198,7 @@ Add to your `claude_desktop_config.json`:
 Add via standard stdio transport under `Features > MCP Servers`:
 * **Name**: `data-governance`
 * **Type**: `command`
-* **Command**: `python -m data_governance_mcp.server`
+* **Command**: `uvx --from git+https://github.com/ioseba/data-governance-mcp.git data-governance-mcp run` *(or `python -m data_governance_mcp.server` if installed locally)*
 
 ---
 
