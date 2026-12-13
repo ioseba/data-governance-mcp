@@ -201,7 +201,9 @@ Add via standard stdio transport under `Features > MCP Servers`:
 | `generate_synthetic_twin` | `(file_path: str, output_csv_path: str, n_rows: int)` | JSON | Anonymized statistical twin for safe vibe coding without data leakage. |
 | `compress_context_for_llm` | `(file_path: str, max_rows: int = 10000)` | JSON | High-density statistical summary saving 90-95% of prompt tokens. |
 | `export_dbt_tests` | `(file_path: str, model_name: str)` | YAML | Ready-to-commit `schema.yml` test suite for dbt projects. |
+| `export_odcs_contract` | `(file_path: str, contract_name: str, output_yaml_path: str)` | YAML | Vendor-neutral **Open Data Contract Standard (ODCS v3.2.0)** contract with SQL quality rules, PII classifications, and AI `context.constraints`. |
 | `export_html_dashboard` | `(file_path: str, output_html_path: str)` | String (Path) | Standalone interactive HTML report with offline compatibility. |
+| `profile_schema` | `(file_path: str, max_rows: int = 10000)` | JSON | Immediate overview of column dtypes, null rates, cardinality, and sample values. |
 | `detect_pii` | `(file_path: str, max_sample_rows: int = 500)` | JSON | Explicit pattern matching for emails, cards, phones, and API secrets. |
 | `evaluate_dama_dimensions` | `(file_path: str)` | JSON | Granular dimension scores (0-100) and analytical diagnostics. |
 | `suggest_remediations` | `(file_path: str)` | Markdown | Concrete Python and SQL scripts tailored to repair detected issues. |
@@ -248,4 +250,5 @@ Developed by **[Ioseba Alonso](https://github.com/ioseba)**
 *Certified Data Management Professional (CDMP) by DAMA International & Industrial AI Practitioner.*
 
 * **GitHub**: [@ioseba](https://github.com/ioseba)
+* **Hugging Face Benchmark (v2.0)**: [iialonso/dama-dmbok-data-quality-benchmark](https://huggingface.co/datasets/iialonso/dama-dmbok-data-quality-benchmark) *(2,000 synthetic records across 4 enterprise & IIoT domains + 473 ground-truth defect annotations)*
 * **License**: [MIT](LICENSE)

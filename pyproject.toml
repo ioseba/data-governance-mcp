@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "data-governance-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Enterprise-grade DAMA-DMBOK data quality audit & PII compliance MCP Server for AI agents (Claude, Cursor, Antigravity)"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -11,6 +11,7 @@ from .core.dashboard import DashboardExporter
 from .core.dbt_exporter import DbtExporter
 from .core.dimensions import DataQualityEvaluator
 from .core.loader import DatasetLoader
+from .core.odcs_exporter import ODCSExporter
 from .core.pii_detector import PIIDetector
 from .core.reporter import GovernanceReporter
 from .core.synthetic_twin import SyntheticTwinGenerator
@@ -53,6 +54,12 @@ def main():
     p_dbt = subparsers.add_parser("dbt", help="Generate production-ready dbt schema.yml tests")
     p_dbt.add_argument("file_path", help="Path to input dataset")
     p_dbt.add_argument("--model", default="stg_dataset", help="Target dbt model name")
+
+    # Command: odcs
+    p_odcs = subparsers.add_parser("odcs", help="Export Open Data Contract Standard (ODCS v3.2.0) YAML contract")
+    p_odcs.add_argument("file_path", help="Path to input dataset")
+    p_odcs.add_argument("--name", default="dataset_contract", help="Target ODCS contract name")
+    p_odcs.add_argument("--out", default=None, help="Optional output YAML file path")
 
     # Command: dashboard
     p_dash = subparsers.add_parser("dashboard", help="Export standalone interactive HTML executive report")
@@ -150,6 +157,24 @@ def main():
     elif args.command == "dbt":
         df, _ = DatasetLoader.load(args.file_path)
         print(DbtExporter.generate_dbt_schema_yml(df, model_name=args.model))
+
+    elif args.command == "odcs":
+        df, source_desc = DatasetLoader.load(args.file_path)
+        scorecard = DataQualityEvaluator(df, source_name=source_desc).evaluate_all()
+        pii = PIIDetector.scan(df)
+        yaml_code = ODCSExporter.generate_odcs_yaml(
+            df,
+            contract_name=args.name,
+            scorecard=scorecard,
+            pii_report=pii,
+        )
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(yaml_code, encoding="utf-8")
+            print(f"Generated ODCS v3.2.0 data contract: {out_p.resolve()}")
+        else:
+            print(yaml_code)
 
     elif args.command == "dashboard":
         df, source_desc = DatasetLoader.load(args.file_path)

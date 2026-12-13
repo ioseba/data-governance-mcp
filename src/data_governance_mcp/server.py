@@ -11,6 +11,7 @@ from .core.dashboard import DashboardExporter
 from .core.dbt_exporter import DbtExporter
 from .core.dimensions import DataQualityEvaluator
 from .core.loader import DatasetLoader
+from .core.odcs_exporter import ODCSExporter
 from .core.pii_detector import PIIDetector
 from .core.reporter import GovernanceReporter
 from .core.synthetic_twin import SyntheticTwinGenerator
@@ -121,6 +122,46 @@ def export_dbt_tests(file_path: str, model_name: str = "stg_dataset") -> str:
         return DbtExporter.generate_dbt_schema_yml(df, model_name=model_name)
     except Exception as exc:
         return f"# Error generating dbt tests: {exc!s}"
+
+
+@mcp.tool()
+def export_odcs_contract(
+    file_path: str,
+    contract_name: str = "dataset_contract",
+    output_yaml_path: str | None = None,
+) -> str:
+    """Exports an Open Data Contract Standard (ODCS v3.2.0) YAML contract with DAMA quality checks and AI context constraints.
+
+    Use this tool when you need a vendor-neutral, machine-readable Data Contract (Bitol / Linux Foundation ODCS v3.2.0)
+    encoding inferred schema types, primary keys, PII classifications, SQL quality checks, and AI `context.constraints`
+    that instruct downstream agents when to withhold KPIs or redact PII. Does not modify the source dataset; writes to
+    disk only when `output_yaml_path` is provided.
+
+    Args:
+        file_path: Absolute or relative path to CSV, Parquet, JSON, or SQLite dataset.
+        contract_name: Logical name for the generated ODCS contract and schema object (default: "dataset_contract").
+        output_yaml_path: Optional file path to save the generated ODCS `.yaml` contract on disk.
+
+    Returns:
+        Valid ODCS v3.2.0 YAML string containing `apiVersion`, `schema`, `quality`, and `context` sections.
+    """
+    try:
+        df, source_desc = DatasetLoader.load(file_path)
+        scorecard = DataQualityEvaluator(df, source_name=source_desc).evaluate_all()
+        pii = PIIDetector.scan(df)
+        yaml_content = ODCSExporter.generate_odcs_yaml(
+            df,
+            contract_name=contract_name,
+            scorecard=scorecard,
+            pii_report=pii,
+        )
+        if output_yaml_path:
+            out_p = Path(output_yaml_path)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(yaml_content, encoding="utf-8")
+        return yaml_content
+    except Exception as exc:
+        return f"# Error generating ODCS v3.2.0 contract: {exc!s}"
 
 
 @mcp.tool()
